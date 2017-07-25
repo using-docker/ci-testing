@@ -1,15 +1,18 @@
-identidock:
-  build: .
-  expose:
-    - "9090"
-  environment:
-    ENV: PROD
+version: "2"
+services:
+  identidock:
+    build:
+      context: ../identidock
+    expose:
+      - "9090"
+    environment:
+      ENV: PROD
     links:
-      - dnmonster
-      - redis
+      - "dnmonster"
+      - "redis"
 
-dnmonster:
-  image: amouat/dnmonster:1.0
+  dnmonster:
+    image: amouat/dnmonster:1.0
 
-redis:
-  image: redis:3.0
+  redis:
+    image: redis:3.0
